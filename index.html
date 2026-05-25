@@ -1,0 +1,83 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API de Países</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <div>
+          <h1>Explorador de Países</h1>
+          <p>
+            Exibe nomes em português brasileiro, mostra bandeiras e permite
+            buscar por idioma ou consultas customizadas.
+          </p>
+        </div>
+        <div class="controls">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Buscar país por nome"
+            aria-label="Buscar país por nome"
+          />
+          <button id="refreshButton">Atualizar países</button>
+        </div>
+      </header>
+
+      <section class="actions">
+        <div class="action-block">
+          <label for="languageInput">Buscar por idioma</label>
+          <div class="action-row">
+            <input
+              id="languageInput"
+              type="text"
+              placeholder="pt / en / es / fr"
+              aria-label="Código do idioma"
+            />
+            <button id="languageButton">Buscar idioma</button>
+          </div>
+        </div>
+
+        <div class="action-block">
+          <label for="serviceInput">Consulta personalizada</label>
+          <div class="action-row service-query">
+            <input
+              id="serviceInput"
+              type="text"
+              placeholder="service path ex: region/europe"
+              aria-label="Caminho do serviço"
+            />
+            <input
+              id="fieldsInput"
+              type="text"
+              placeholder="fields ex: name,capital,flags"
+              aria-label="Campos separados por vírgula"
+            />
+            <button id="customButton">Executar consulta</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="status" id="statusMessage">Carregando dados...</section>
+      <section class="grid" id="countriesGrid" aria-live="polite"></section>
+    </main>
+
+    <section class="modal hidden" id="countryModal" aria-hidden="true">
+      <div class="modal-content">
+        <button
+          id="modalClose"
+          class="modal-close"
+          aria-label="Fechar detalhes"
+        >
+          ×
+        </button>
+        <div id="modalBody" class="modal-body"></div>
+      </div>
+    </section>
+
+    <script src="scrip.js"></script>
+  </body>
+</html>
